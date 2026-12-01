@@ -1,0 +1,33 @@
+{
+  "primary_detector": {
+    "name": "YOLOv8n (COCO)",
+    "backend": "pytorch",
+    "weights_path": "yolov8n.pt",
+    "onnx_path": "output/yolov8n.onnx",
+    "input_size": 640,
+    "confidence_threshold": 0.35,
+    "target_classes": {
+      "0": "person",
+      "2": "car",
+      "5": "bus",
+      "7": "truck"
+    },
+    "note": "Standard COCO weights detect people and vehicles only. They do NOT detect buildings as a class."
+  },
+  "custom_building_detector": {
+    "enabled": false,
+    "name": "Custom Building Footprint / Damage Detector (Integration Hook)",
+    "model_type": "yolo_or_onnx_segmentation",
+    "weights_path": "",
+    "onnx_path": "",
+    "classes": ["building_no_damage", "building_minor_damage", "building_major_damage", "building_destroyed"],
+    "note": "Configure a custom fine-tuned weights file (e.g. xBD / SpaceNet trained YOLOv8-seg or ONNX model) to enable automated building detection from aerial imagery."
+  },
+  "flood_segmentation_model": {
+    "enabled": false,
+    "name": "Custom Flood Segmentation Model (Integration Hook)",
+    "fallback_method": "spectral_hsv_ndwi_heuristic",
+    "weights_path": "",
+    "note": "Uses calibrated HSV/blue-turbid water heuristic with explicit uncertainty flags until a trained flood segmentation ONNX/PyTorch model (e.g., FloodNet / Sen1Floods11) is plugged in."
+  }
+}

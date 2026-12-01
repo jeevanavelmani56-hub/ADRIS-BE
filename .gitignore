@@ -1,0 +1,42 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Node & Frontend Build Artifacts
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Databases, Weights, Uploads & Generated Outputs (Keep Repo < 10 MB)
+*.db
+*.sqlite
+*.sqlite3
+*.pt
+*.pth
+*.onnx
+*.bin
+*.h5
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/output/*
+!backend/output/.gitkeep
+backend/sample_data/*.mp4
+backend/sample_data/*.png
+backend/sample_data/*.jpg
+backend/datasets/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
